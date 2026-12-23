@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: CERN-OHL-S-2.0 -->
+<!-- CRT Visual Lab / Source-Reference. Portions derived from Tiliqua v1.2.1; independent source-reference research prototype. -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>CRT Visual Lab / Source-Reference</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#controls">跳到参数与校准</a>
+
+<header class="topbar shell">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">CVL</span>
+    <span class="brand-name">CRT VISUAL LAB <span class="slash">/</span> SOURCE–REFERENCE</span>
+  </div>
+  <nav class="topnav" aria-label="页内导航">
+    <a href="#workbench">01 工作台</a>
+    <a href="#controls">02 校准</a>
+    <a href="#evidence">03 证据</a>
+  </nav>
+  <p class="privacy-chip">INDEPENDENT RESEARCH <span>·</span> NO HARDWARE I/O</p>
+</header>
+
+<main>
+<section class="hero shell" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow">STUDY 05 <span>/</span> THE SOURCE IS THE REFERENCE</p>
+    <h1 id="hero-title">把想象拿掉，<br><em>照源码重画。</em></h1>
+    <p class="lede">独立于上一版 <span class="nowrap">CRT‑Beam‑Lab</span> 的 Source‑Reference 原型。这里没有曲率、扫描线、模糊、霓虹或自选的 P1 色：只有 Tiliqua v1.2.1 的 <strong>1280×720，8 bpp HI8 共享帧缓冲</strong>。系统 UI 用 REPLACE，XBEAM 矢量用 ADDITIVE，异步 persist 引擎衰减整块帧缓冲。</p>
+    <p class="warning-line"><span>不是固件。</span> 不是硬件实测，不是官方发布，也不是一块真板的照片。</p>
+  </div>
+  <aside class="hero-facts" aria-label="固定来源与原型边界">
+    <div class="fact"><span class="fact-k">SOURCE</span><span class="fact-v">Tiliqua <b>v1.2.1</b></span><code>3f2f297ff1c17cf549b672fa0ec8c584cd1638c3</code></div>
+    <div class="fact"><span class="fact-k">LICENCE</span><span class="fact-v">CERN‑OHL‑S‑2.0 <small>strongly reciprocal</small></span><span class="fact-note">完整 LICENSE、SPDX、字体许可与来源清单随包保留。</span></div>
+    <div class="fact"><span class="fact-k">SCOPE</span><span class="fact-v">Boot Logo + representative menu</span><span class="fact-v">XBEAM vector mode</span><span class="fact-note">只移植被点名的两条路径；不是整套产品。</span></div>
+  </aside>
+</section>
+
+<section id="workbench" class="shell workbench" aria-labelledby="workbench-title">
+  <div class="section-head">
+    <div><p class="eyebrow">01 <span>/</span> WORKBENCH</p><h2 id="workbench-title">同一块帧缓冲，<br>两条写入路径。</h2></div>
+    <p class="section-lede">按源码给出的 1280×720 framebuffer 直接渲染。CSS 只负责按屏幕宽度等比缩放；手机上保持 16:9，不裁切、不重排像素。<br><span class="small">系统要求减少动态效果时，页面从静止的代表帧开始；播放需你主动按下。</span></p>
+  </div>
+
+  <div class="stage-card">
+    <div class="stage-top">
+      <div class="scene-tabs" role="tablist" aria-label="选择源码路径">
+        <button class="scene-btn is-active" id="tab-boot" data-scene="boot" role="tab" aria-selected="true" aria-controls="screen">
+          <span class="tab-num">01</span><span><b>BOOT</b><small>LOGO + MENU · REPLACE</small></span>
+        </button>
+        <button class="scene-btn" id="tab-xbeam" data-scene="xbeam" role="tab" aria-selected="false" aria-controls="screen" tabindex="-1">
+          <span class="tab-num">02</span><span><b>XBEAM</b><small>VECTOR · ADDITIVE</small></span>
+        </button>
+      </div>
+      <div class="stage-live" aria-live="polite">
+        <span class="live-dot" id="liveDot" aria-hidden="true"></span>
+        <span id="runBadge">自然动态</span>
+        <span class="sep">·</span><span id="fpsReadout">— fps</span>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="screen" width="1280" height="720" role="img" aria-label="Tiliqua v1.2.1 源码移植的 1280×720 帧缓冲演示"></canvas>
+    </div>
+
+    <div class="stage-foot">
+      <div class="transport" aria-label="播放控制">
+        <button id="playToggle" class="btn btn-primary" type="button">暂停</button>
+        <button id="resetBtn" class="btn" type="button">重置此场景</button>
+        <span id="runHint" class="transport-hint">正在重演</span>
+      </div>
+      <div class="hud" aria-live="polite" aria-atomic="true"><span id="hudText">初始化…</span></div>
+    </div>
+    <div class="pixel-legend" aria-label="像素格式与呈现">
+      <span><b>FRAMEBUFFER</b> 1280×720 · 921,600 B</span>
+      <span><b>HI8</b> hue 4 bit + intensity 4 bit</span>
+      <span><b id="legendPath">BOOT / REPLACE</b></span>
+      <span><b>OVERLAY</b> <span id="legendOverlay">无（Boot 不启用）</span></span>
+    </div>
+  </div>
+</section>
+
+<section id="controls" class="shell section" aria-labelledby="controls-title">
+  <div class="section-head">
+    <div><p class="eyebrow">02 <span>/</span> KNOBS &amp; CALIBRATION</p><h2 id="controls-title">只留下源码里<br>存在的旋钮。</h2></div>
+    <p class="section-lede">下面分成两类：<strong>源码值</strong> 是直接移植的枚举/映射；<strong>时间校准</strong> 是因为没有 HDMI 抓帧而只能先做成浏览器假设，不报告为原板事实。</p>
+  </div>
+
+  <div class="control-grid">
+    <article class="panel source-panel">
+      <div class="panel-kicker">SOURCE‑FAITHFUL SETTINGS</div>
+      <div data-scene-only="boot">
+        <h3>BOOT / 启动菜单</h3>
+        <p class="panel-p">Bootloader 把 <code>persist.set_persistence(64)</code> 写死。默认调色板是 <code>ColorPalette::default()</code> = Linear。这里的 <code>slot0…slot7</code> 菜单是代表性画面：名字与 XBEAM 的 help 文案来自 v1.2.1 自带的文档截图；它们不是你板子上 SPI flash 的真实内容，tag 使用固定源码 tag <code>v1.2.1</code>。</p>
+        <dl class="readout-list">
+          <div><dt>Persist 64</dt><dd id="bootPersistRegs">decay 1 · holdoff 32 · skip 192</dd></div>
+          <div><dt>Loop</dt><dd>characters → summary → mini IO → <b>3 × draw_boot_logo</b></dd></div>
+          <div><dt>Logo</dt><dd>177 点 / 176 段 / 1 px HI8::WHITE / 中心 (640, 130)</dd></div>
+          <div><dt>Palette</dt><dd>Linear（Bootloader default，固定）</dd></div>
+        </dl>
+        <p class="fine">图形与文字共用同一块衰减中的帧缓冲：菜单每 loop 被 REPLACE 回写，不在独立的“永不衰减 HTML 层”。</p>
+      </div>
+      <div data-scene-only="xbeam" hidden>
+        <h3>XBEAM / vector</h3>
+        <p class="panel-p">选到的代表状态是 <code>MISC → plot_type = vector</code>（注意：源码默认页其实是 Help，默认 plot_type 是 Scope；这里展示的是操作后的目标模式）。Vector 页的默认值固定：x/y scale = <code>2V/d</code>、i_offset = 4、c_offset = 10、i/c scale = 0；不复制其余无关菜单。</p>
+        <div class="field">
+          <label for="persistInput">Persist <span class="src-tag">BeamOpts</span></label>
+          <div class="field-row"><input id="persistInput" type="range" min="1" max="80" step="1" value="15"><output id="persistOut" for="persistInput">15</output></div>
+          <p class="fine" id="persistRegs">p=15 → decay 1 · holdoff 32 · skip 0</p>
+        </div>
+        <div class="two-fields">
+          <div class="field"><label for="paletteSelect">Palette <span class="src-tag">7 个 LUT</span></label><select id="paletteSelect"></select></div>
+          <div class="field"><label for="gridSelect">Grid overlay <span class="src-tag">Beam.grid</span></label><select id="gridSelect"><option value="off">Off</option><option value="grid">Grid</option><option value="cross" selected>Cross (default)</option></select></div>
+        </div>
+        <label class="check-line"><input id="showOptions" type="checkbox"><span>展示代表性的 <b>VECTOR options</b> 页</span></label>
+        <p class="fine">打开后，<code>draw_options</code> 以 REPLACE 画进同一帧缓冲，再随 persist 衰减；关闭后旧菜单像素自行消隐。栅格 overlay 只在 DVI 输出阶段叠加，不写入帧缓冲。</p>
+        <dl class="readout-list">
+          <div><dt>192 kHz × 8</dt><dd id="sampleRateLine">1,536,000 samples/s（后级采样）</dd></div>
+          <div><dt>Mapping</dt><dd>psq→15 fb · px/div 62 · shift 7 · +center</dd></div>
+          <div><dt>Palette</dt><dd>全部 7 个 256×RGB LUT 已存；语义逐项来自 palette.rs</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="panel calibration-panel">
+      <div class="panel-kicker warn-kicker">TIMING CALIBRATION · 仅浏览器假设 <span class="dot-warn"></span></div>
+      <h3>还没有 HDMI 抓帧。<br>所以时间必须能调。</h3>
+      <p class="panel-p">源码没有给出稳定的实际 loop 时间，也没有抓到 persist 全屏扫描的真实速率。下面三项不是测量值，只是让浏览器可以对齐原板的<strong>校准输入</strong>；等你回家采集后再填真实值。</p>
+      <div class="field">
+        <label for="bootLoopHz">Boot loop rate <span class="unit">loop/s</span></label>
+        <div class="field-row"><input id="bootLoopHz" type="range" min="10" max="240" step="1" value="180"><output id="bootLoopHzOut" for="bootLoopHz">180</output></div>
+        <p class="fine" id="bootLoopDerived">= 540 segments/s → 176 段一圈约 0.33 s（估计）</p>
+      </div>
+      <div class="field">
+        <label for="decayHz">Persist 全屏 pass rate <span class="unit">pass/s</span></label>
+        <div class="field-row"><input id="decayHz" type="range" min="5" max="240" step="5" value="60"><output id="decayHzOut" for="decayHz">60</output></div>
+        <p class="fine">每个 pass 处理全部 921,600 像素；不是 60 Hz 显示刷新率。</p>
+      </div>
+      <div class="field" data-scene-only="xbeam" hidden>
+        <label for="uiRedrawHz">XBEAM UI redraw <span class="unit">Hz</span></label>
+        <div class="field-row"><input id="uiRedrawHz" type="range" min="10" max="120" step="10" value="60"><output id="uiRedrawHzOut" for="uiRedrawHz">60</output></div>
+        <p class="fine">仅影响打开 VECTOR options 页时的重绘频率；关闭后它随共享衰减消失。</p>
+      </div>
+      <p class="cal-flag">DECAY PASS ≠ DISPLAY REFRESH · LOOP ≠ FRAME · 没有示波器证据前不写“实测”。</p>
+    </article>
+  </div>
+</section>
+
+<section id="evidence" class="shell section" aria-labelledby="evidence-title">
+  <div class="section-head">
+    <div><p class="eyebrow">03 <span>/</span> PROVENANCE &amp; LIMITS</p><h2 id="evidence-title">三层证据，<br>不要混为一谈。</h2></div>
+    <p class="section-lede">真正严格的是坐标、字体位图、LUT、寄存器映射与写入语义；模型是浏览器；原板时序与物理观感仍待录音棚式的抓帧比对。</p>
+  </div>
+  <div class="evidence-grid">
+    <article class="panel ev ev-exact">
+      <div class="ev-label"><span class="pill pill-good">STRICTLY MATCHED</span><span>由 pinned 源码 / 数据实测</span></div>
+      <h3>已严格对照</h3>
+      <ul>
+        <li><b>Logo：</b>177 个 <code>BOOT_LOGO_COORDS</code> 原样入库；<code>p=(ix%176)+1</code>、坐标 <code>/2</code>、<code>y</code> 取负、1 px、HI8::WHITE，中心 (640,130)；每 loop 3 段。</li>
+        <li><b>字体：</b>不是替代字体。使用 Cargo.lock 钉住的 embedded‑graphics 0.8.1 fork 中 <code>font_9x15.raw</code>/<code>_bold.raw</code>，9×15、baseline 11、96 ASCII；regular 与源码仓内测试副本 hash 一致。</li>
+        <li><b>布局：</b>Boot options 在 (80, 310)、name 基线 y=670、summary 中心 (620, 250)、<code>draw_tiliqua</code> 在 (670,320)、提示基线 540；draw_options 行距 18、列距 150。</li>
+        <li><b>颜色：</b>7 个 palette 的全部 256 entries（含 Exp/Dim/Gray/InvGray/Inferno/Hueswap 的公式/硬表）用同一套 f64 规则算出并存固定 hash；默认 Linear。</li>
+        <li><b>像素与混合：</b>低 4 bit hue、高 4 bit intensity；UI REPLACE；vector ADDITIVE 饱和到 15 且新 hue 覆盖旧 hue。</li>
+        <li><b>Persist：</b>1–80 的全部 decay/holdoff/skip 映射；LFSR seed <code>0x67452301 / 0xefcdab89</code> 与加法反馈；按 lfsr1 字节与 skip 比较。</li>
+        <li><b>时钟常量：</b>音频 192 kHz 时 <code>n_upsample=8</code> → 1.536 MS/s；默认 modeline 1280×720，pclk 74.25 MHz 给 60 Hz；PSRAM fb 921,600 B、230,400 words。</li>
+      </ul>
+    </article>
+    <article class="panel ev ev-est">
+      <div class="ev-label"><span class="pill pill-warn">CALIBRATION ASSUMPTIONS</span><span>可调 · 未抓帧</span></div>
+      <h3>浏览器里的估计</h3>
+      <ul>
+        <li><b>Boot loop 180/s、decay pass 60/s、XBEAM UI redraw 60/s</b> 都只是默认校准，不是从板子读出的值。UI 三项均可调。Boot 选 180/s 是为了让一圈 logo 约跨 20 个 pass 仍然可读；不是时序证据。</li>
+        <li><b>LFSR 相位：</b>硬件每个 60 MHz sync 周期都推进；浏览器为了可读改成“每个 4 像素写拍推进 1 次”。seed、字节顺序和比较规则照源码，但绝对相位不是。</li>
+        <li><b>DMA/PSRAM 时序：</b>浏览器用 pass 率代替 16-word burst、64-pixel FIFO、holdoff 周期与 cache 争用；没有模拟真实 bus/cache 周期。</li>
+        <li><b>Grid：</b>用源里的 spacing=62、start=(20,51)、TICK_HALF=5、center=(640,360) 的静态推导；没有逐 DVI 周期复现 counter 相位。</li>
+        <li><b>XBEAM 输入：</b>没有模拟 USB/音频输入，也没有重现 FIR 重采样系数；直接在后级 1.536 MS/s 上生成明确标注的合成 Lissajous 测试信号。</li>
+        <li><b>overlay：</b>按源意图叠在 palette 之前，不入帧缓冲、不 decay；源码实际 FSM 的每拍行为未逐拍验证。</li>
+      </ul>
+    </article>
+    <article class="panel ev ev-pending">
+      <div class="ev-label"><span class="pill pill-blue">PENDING BOARD COMPARISON</span><span>等 HDMI 抓帧</span></div>
+      <h3>待原板比对</h3>
+      <ul>
+        <li>HDMI 录下 Boot logo 完整 176 段的时间、残影衰减、菜单重绘周期 → 回填 <b>Boot loop rate</b> 与 <b>persist pass rate</b>。</li>
+        <li>真实 XBEAM 输入的 x/y 偏移、画面尺寸、vector 亮度和 Grid 的逐像素位置。</li>
+        <li>实板 flash 里 slot0–7 的名字、tag/modeline、启动是否进入 autoboot；本页用的是 docs 截图里的代表性 slot 值。</li>
+        <li>真实屏幕 / HDMI 捕捉的调色板颜色、CRT 后级响应，以及 192 kHz 音频输入到显示的整体延迟。</li>
+        <li>固件 loop 的真实循环率、PSRAM 争用、FIR 波形与 ADC 噪声；这些不是浏览器能证实的。</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="difference">
+    <p class="difference-k">和上一版的关系</p>
+    <p><strong>上一版 CRT‑Beam‑Lab 保留不动。</strong> 这一版不是给上一版换皮，而是把它预计的曲率、扫描线、P1 色、贝塞尔式和 A/B 独立叠加层全部退出；只保留源码里真实存在的路径。两者并存，互为参照。</p>
+  </div>
+
+  <details class="ledger">
+    <summary><span>SOURCE LEDGER</span> 关键文件 · 固定 commit · 本机只读证据</summary>
+    <div class="ledger-body">
+      <p>全部事实来自 <code>git show 3f2f297ff1c17cf549b672fa0ec8c584cd1638c3:&lt;path&gt;</code>。本机 checkout 当前 HEAD 不是这个 commit，因此不读取工作树；没有构建、烧录、串口、USB 或远程采集。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>用途</th><th>源文件</th><th>值</th></tr></thead>
+        <tbody>
+          <tr><td>Logo 点列</td><td><code>gateware/src/rs/lib/src/logo_coords.rs</code></td><td>177 点；176 段；SHA‑256 见 manifest</td></tr>
+          <tr><td>Logo 与菜单绘制</td><td><code>gateware/src/rs/lib/src/draw.rs</code></td><td><code>draw_boot_logo</code>, <code>draw_options</code>, <code>draw_name</code>, <code>draw_tiliqua</code></td></tr>
+          <tr><td>Boot 主循环</td><td><code>gateware/src/top/bootloader/fw/src/main.rs</code></td><td><code>LINES_PER_LOOP=3</code> · <code>persist 64</code> · calls at 949–979</td></tr>
+          <tr><td>Persist 映射</td><td><code>gateware/src/rs/hal/src/persist.rs</code></td><td><code>p≤15</code> / <code>16..64</code> / <code>65..80</code></td></tr>
+          <tr><td>Persist FSM + LFSR</td><td><code>gateware/src/tiliqua/raster/persist.py</code></td><td>fifo 16 · seeds · skip 0..255 · holdoff 32..256</td></tr>
+          <tr><td>Blend 语义</td><td><code>gateware/src/tiliqua/raster/plot.py</code></td><td>REPLACE / ADDITIVE · saturation · latest hue</td></tr>
+          <tr><td>Vector 变换</td><td><code>gateware/src/tiliqua/raster/stroke.py</code></td><td><code>y</code> 取负 · center · <code>i_offset=4</code> · <code>c_offset=10</code></td></tr>
+          <tr><td>Palette</td><td><code>gateware/src/rs/lib/src/palette.rs</code></td><td>7 × 256 entries</td></tr>
+          <tr><td>字体</td><td><code>embedded-graphics</code> @ <code>a293ee3</code></td><td>font_9x15 + bold · 144×90 · baseline 11</td></tr>
+        </tbody>
+      </table></div>
+      <p class="ledger-links"><a href="provenance/source-manifest.json">source‑manifest.json</a> · <a href="README.md">README</a> · <a href="TIMING.md">TIMING</a> · <a href="PORTING.md">PORTING</a> · <a href="provenance/LICENSE-CERN-OHL-S-2.0.txt">LICENSE (CERN‑OHL‑S‑2.0)</a></p>
+      <details class="upstream-ref">
+        <summary>查看 pin 住的 v1.2.1 官方 docs 截图（静态参照，不是本原型截图）</summary>
+        <p><a href="https://github.com/apfaudio/tiliqua/blob/3f2f297ff1c17cf549b672fa0ec8c584cd1638c3/gateware/docs/_static/bootloader_screen.png" rel="noopener noreferrer">Open the original upstream documentation screenshot</a>. This external reference is not an image distributed with the project.</p>
+      </details>
+    </div>
+  </details>
+</section>
+
+<section class="shell notes section" aria-label="已移除的想象项">
+  <div class="notes-grid">
+    <div><p class="eyebrow">DELETED ON PURPOSE</p><h2>没有这些。</h2></div>
+    <div><p class="deleted-line"><span>曲率</span><span>扫描线</span><span>高斯光束</span><span>模糊</span><span>霓虹</span><span>自选 P1 色</span><span>慢速扫屏</span><span>网页标题字</span><span>A/B 假叠加层</span></p><p>真实 UI 只有 REPLACE；真实矢量只有 ADDITIVE；两者与 persist 共用一块 8‑bit 帧缓冲。想先理解这一层，请看 <a href="README.md">README.md</a> 与 <a href="PORTING.md">PORTING.md</a>。</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer shell">
+  <p class="footer-license"><b>CRT Visual Lab / Source‑Reference</b> is a independent source-reference research prototype based on Tiliqua v1.2.1 (<code>3f2f297ff1c17cf549b672fa0ec8c584cd1638c3</code>) and contains derivative material under <b>CERN‑OHL‑S‑2.0</b>. Portions © 2024 Seb Holzapfel &amp; Tiliqua contributors; font data from embedded‑graphics is MIT OR Apache‑2.0. Full notices: <a href="provenance/LICENSE-CERN-OHL-S-2.0.txt">LICENCE</a> · <a href="provenance/THIRD_PARTY_NOTICES.md">THIRD PARTY</a>.</p>
+  <p class="footer-small">独立研究项目，不用于上游产品标识或营销。Upstream names, logo and marks belong to their authors. This is not an official or endorsed Tiliqua build. Renderer: browser Canvas2D; no WebGL, no network, no hardware access.</p>
+  <p class="footer-small"><a href="README.md">README</a> · <a href="TIMING.md">TIMING</a> · <a href="PORTING.md">PORTING</a> · <a href="provenance/source-manifest.json">manifest</a></p>
+</footer>
+
+<script src="src/data.js"></script>
+<script src="src/core.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

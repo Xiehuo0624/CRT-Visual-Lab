@@ -1,0 +1,454 @@
+{
+  "schema": "crt-visual-lab/source-reference-provenance/v1",
+  "generatedAt": "2026-12-23T03:31:09.254Z",
+  "status": "independent source-reference research prototype; no endorsement or hardware measurement claim",
+  "source": {
+    "name": "Tiliqua",
+    "repository": "https://github.com/apfaudio/tiliqua",
+    "tag": "v1.2.1",
+    "commit": "3f2f297ff1c17cf549b672fa0ec8c584cd1638c3",
+    "tagPointsAtCommit": "3f2f297ff1c17cf549b672fa0ec8c584cd1638c3",
+    "extraction": "git show <commit>:<path> (pinned commit); local checkout HEAD and worktree were not used for facts",
+    "license": "CERN-OHL-S-2.0",
+    "licenseFiles": [
+      "provenance/LICENSE-CERN-OHL-S-2.0.txt",
+      "provenance/LICENSE-tiliqua-hal-BSD-3-Clause.txt"
+    ],
+    "note": "Upstream names and marks are for technical reference and attribution only; see pinned README addendum. This is not a hardware product or marketed derivative."
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "role": "Root licence (CERN-OHL-S-2.0)",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "253ad3f89603e728abfa60c36fbcaf8225cf55c1eab12725f19fb3d74d647f3a",
+      "bytes": 13419,
+      "gitBlob": "0f1092207caa645ff426e0cc40b7eaad69caecb1",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/rs/lib/src/logo_coords.rs",
+      "role": "177 BOOT_LOGO_COORDS points",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "5d82da0fea1e930083bd74c9cc2c13efc4b8f15d8861ec5033d8cfb56ca8fc1c",
+      "bytes": 2285,
+      "gitBlob": "e7aca4ce8a2bc7b6cddbf5d7733de1ab3229985c",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/rs/lib/src/draw.rs",
+      "role": "draw_boot_logo, draw_options, draw_summary, draw_name, draw_tiliqua",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "016fbb0aa6f422117b6c3ae4c5f4253f63ed628f3eacdf78c64c42c63d74fe25",
+      "bytes": 46025,
+      "gitBlob": "1a7782ef8435986f821849d09fa5d1850974ffe1",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/rs/lib/src/palette.rs",
+      "role": "All 7 ColorPalette LUT gen_* functions",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "f40478a8074fd2cbbdd8bbfcbd518c984afe9b0d2a2a88381341ee7d9135a04f",
+      "bytes": 7834,
+      "gitBlob": "21c4983a995e8e0ee2cfee2a69502807b6376b0c",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/rs/lib/src/color.rs",
+      "role": "HI8 = intensity<<4 | hue",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "0670be0c8f330d687b32758f3d17156c8264c8e45aefc7a0df048fab1abf92ef",
+      "bytes": 2212,
+      "gitBlob": "6a15e0dbf5ea3b5aa836e887d276a9dc7cc2daea",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/rs/lib/src/scope.rs",
+      "role": "VScale labels and to_scale_bits",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "4aa76b2cb4078b0888dde49f509e8d0babdd773915dd6e0849ce34afc3a18602",
+      "bytes": 2644,
+      "gitBlob": "59c83a0464c7c13642955bd74f8bb76d32b00fa8",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/rs/hal/src/persist.rs",
+      "role": "set_persistence mapping 1..80",
+      "license": "BSD-3-Clause (hal/LICENSE.txt)",
+      "sha256": "f62f240f5d262e625d0a514fea6d6337282124e43565a3e93ee1d3000a8eaa25",
+      "bytes": 2125,
+      "gitBlob": "a0672ca001c7a3cb9cc82fe1e0221560113d933a",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/rs/hal/src/dma_framebuffer.rs",
+      "role": "DVIModeline defaults, DrawTarget usage",
+      "license": "BSD-3-Clause (hal/LICENSE.txt)",
+      "sha256": "c5de4f07a049f07595be2ad1fd04b3a172e4498b90d7bace7522171675ce59c7",
+      "bytes": 17106,
+      "gitBlob": "2be3aebebca6c461e0f5f696c384873ac18851fa",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/rs/hal/src/vector.rs",
+      "role": "VectorStatus scale / intensity / px_div",
+      "license": "BSD-3-Clause (hal/LICENSE.txt)",
+      "sha256": "7458f0d348e096831885f80f038c7e3a0b15cc940ee9d18932ca6a8146d02696",
+      "bytes": 2134,
+      "gitBlob": "fd26a06806d96f83d1c078a1f375253cd05a9d90",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/rs/hal/LICENSE.txt",
+      "role": "HAL BSD-3-Clause notice",
+      "license": "BSD-3-Clause",
+      "sha256": "9a99a758aafaed4ed8ae53e020bf29e8b498658f8fbafb7ffbc82b9c9c38e874",
+      "bytes": 1647,
+      "gitBlob": "897cb656b88d131930a0e80fbf496ed89ec447fd",
+      "notice": "Copyright (c) Antoine van Gelder <antoine@greatscottgadgets.com> Copyright (c) 2023, Great Scott Gadgets <info@greatscottgadgets.com> Copyright (c) 2024, S. Holzapfel <me@sebholzapfel.com>"
+    },
+    {
+      "path": "gateware/src/top/bootloader/fw/src/main.rs",
+      "role": "Boot loop lines, LINES_PER_LOOP=3, persist 64, layout calls",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "39664ff666b14f25893fd1951a7b5bdca43f09d143c73ef06dbf725fb698082f",
+      "bytes": 40295,
+      "gitBlob": "e16d0138b1265bebea97ae3e4fc9d4da7a269444",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/top/bootloader/fw/src/options.rs",
+      "role": "Boot slot0..slot7 option fields",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "a07b430b88736d3045a816baee5c55c6f893b40ca0824c9b4741bfffc0bf5041",
+      "bytes": 818,
+      "gitBlob": "8785b5d52b90bcd222887b7af7da5b8b3f891d95",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/top/bootloader/top.py",
+      "role": "Boot bitstream top",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "8d4152beb9195abb2bb818f5f3ea41b176327bb88fa1a2d07ec50828fc5ac617",
+      "bytes": 598,
+      "gitBlob": "aceaa53a7a5c345d3579c3a5b01e3b8de6bbf012",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/top/xbeam/fw/src/main.rs",
+      "role": "XBEAM vector loop, draw_options coordinates, overlay setup, persist 64-help case",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "b1669103a53f136f1298fd22fb6d30ac7e58c5e070923e7b45546c2cdd69642f",
+      "bytes": 17389,
+      "gitBlob": "7d9ed884cca0b5c2d77a606b1dfb4558fa887142",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/top/xbeam/fw/src/options.rs",
+      "role": "XBEAM option names and defaults",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "1a207f2f3e05807e6a9e7c4150a4e4f20eca627ebe246d027ad2238bf04905c1",
+      "bytes": 6119,
+      "gitBlob": "cfbf51afd3f50a99760adb88e3fc21a35605fa15",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/top/xbeam/top.py",
+      "role": "XBEAM help fields, 192k n_upsample=8, resampler wiring",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "202aa91be5255b67129ed64fa4378d2db0a00aab79befb7277f45d06df04ac8e",
+      "bytes": 17325,
+      "gitBlob": "93eb52a3a387a2088a46f39113de5149f526735c",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/raster/persist.py",
+      "role": "DMA persist FSM, LFSR, skip/decay rules, FIFO 16",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "cafc4ee521ae2fdc004f3c049db24cac16fe06f4b410f86a56e9481656e058f7",
+      "bytes": 9858,
+      "gitBlob": "de66d114d9321bd7de4bc36c467c12c7e805fd8a",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/raster/plot.py",
+      "role": "REPLACE/ADDITIVE blending and bounds",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "26279132a70bba1eb0667bca31f76e1f0f17bd081e089fcc6261ac326f36c8ed",
+      "bytes": 15135,
+      "gitBlob": "4a0d8305f6b825b3f886a57b575e6e4304ae2f5b",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/raster/stroke.py",
+      "role": "vector sample transform, additive request, center offset",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "bad9985ca9de0cf94ed2bc6be8301541e9783ad315facdcf07b2a4d552091222",
+      "bytes": 4031,
+      "gitBlob": "c3939b9b9db440a9d710c968b29abc9df7b92c6c",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/raster/scope.py",
+      "role": "VectorPeripheral register and ppv derivation",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "b99309f37eff7d1d7604afefb7732b9f80443195ad7b5885f79b0374ea172110",
+      "bytes": 14999,
+      "gitBlob": "926e76388ce85b18a97901214da9ae69e3a4cb14",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/raster/__init__.py",
+      "role": "PSQ fixed-point shape and psq_from_volts",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "686e171433b846d1ffa674393c3bb3fe5d342fa8ec7c4034869501851cf57621",
+      "bytes": 533,
+      "gitBlob": "67155e07099b9729327c5eab0a375333149da45a",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/tiliqua/raster/blit.py",
+      "role": "Font bit order in 1bpp spritesheet",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "49996352ddbf52779a63d3ff7001a4eaad57d87ed4a4e896482261e9e28b064e",
+      "bytes": 13541,
+      "gitBlob": "bdcba022d4a7305b19536961f1fc9857e2a3162c",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/raster/line.py",
+      "role": "Line peripheral coordinate request semantics",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "1d874b77917ab4df2cd1ab092669618720ccef746617a88ab7a19e8bc03edc7a",
+      "bytes": 9981,
+      "gitBlob": "0e0be61ca7abd69a3fca71efee4c8ace73573bff",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/video/types.py",
+      "role": "Pixel layout",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "1b6126d0e8630b0e12edb9264234cb1ad293dc4551de143865e04061e12e9067",
+      "bytes": 1301,
+      "gitBlob": "0fe7f119e10bbb85602445326b0752abbfded82e",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/video/framebuffer.py",
+      "role": "Framebuffer modeline / timing definitions",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "a34a9baad46a821ac257f527755b4acae792abcb5f8487f2085e750b358ede53",
+      "bytes": 12750,
+      "gitBlob": "aaa187b4fd2fbf27ffd7da773fe826b1b8c1eb62",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/periph/overlay.py",
+      "role": "GridOverlay CROSS/GRID hit logic",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "24b35708886c482b8c678917f3e1fde6225f6fdd92b2e8e57231d6b721b22766",
+      "bytes": 8897,
+      "gitBlob": "c22f3e49a5c4069fe051e1cae98423def5fb3138",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/pll.py",
+      "role": "sync=60 MHz and fast=120 MHz clock-tree documentation",
+      "license": "BSD-3-Clause",
+      "sha256": "cd0adee330bf64a6191f3fd58e623caa5d626b2632709a4d84fbb6c2ddcb30cf",
+      "bytes": 30734,
+      "gitBlob": "d6ec04f9edc210130fd4088bd788df93620e9a15",
+      "notice": "# Copyright (c) 2024 S. Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: BSD-3-Clause"
+    },
+    {
+      "path": "gateware/src/tiliqua/tiliqua_soc.py",
+      "role": "UI_NAME/UI_TAG generation, PSRAM/fb wiring",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "34105e8516ea1ee750b03f4426109ecec4f0dced9cab85fffc5fe327ba441fc1",
+      "bytes": 24209,
+      "gitBlob": "6d822f63f3365f29eddc45a4dfb790d4a7a5504c",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/build/cli.py",
+      "role": "--fs-192khz flag, UI name/tag defaults",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "96941e6ba8e6a15e6fd4aaca07fe6851579bc738dd57561801ddc98788c876dd",
+      "bytes": 14720,
+      "gitBlob": "4fa1d2e2a36974bf1b430ce0b8d6322fed2fe0bc",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/dsp/__init__.py",
+      "role": "ASQ shape and sample scaling",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "77770ad04a14148b0b064c9cebec8aea5a9b004029f631c1b9d90c9a2c26cfc4",
+      "bytes": 1402,
+      "gitBlob": "bcf4d6cb3e4c4106fdd5b5c88023ac2d9fa4174b",
+      "notice": "# Copyright (c) 2024 S. Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/tiliqua/dsp/resample.py",
+      "role": "Resample(n_up, m_down) wiring",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "f265f1d0852313ebdaef3a761e708b0e4381f82ea8c2cfe11270ca0bc45d1c73",
+      "bytes": 4719,
+      "gitBlob": "c059b94e1de3c17fa767254c2afeb3184e1bbd9e",
+      "notice": "# Copyright (c) 2024 S. Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/tests/data/font_9x15.raw",
+      "role": "Repo copy of the 9x15 regular font sheet",
+      "license": "MIT OR Apache-2.0 (embedded-graphics 0.8.1 fork)",
+      "sha256": "ebae68c5e467b6b05bdd36dbdc746ccf58fdd76cb1dff4cfc98c6e0ae20b02b1",
+      "bytes": 1620,
+      "gitBlob": "d39e51d896e371e77dca6d778bd9c738a85fa6d8",
+      "notice": ""
+    },
+    {
+      "path": "gateware/tests/test_raster.py",
+      "role": "Font raw test data usage and blit packing",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "5afd101fec7c7cb41abe0ff3795eee4f4f57fe030498f43c9cc5f6c9e9d23e5f",
+      "bytes": 11787,
+      "gitBlob": "c82cb80abc18c6ffa52cc8b43a427a49984da806",
+      "notice": "# Copyright (c) 2024 Seb Holzapfel <me@sebholzapfel.com> # SPDX-License-Identifier: CERN-OHL-S-2.0"
+    },
+    {
+      "path": "gateware/src/rs/lib/Cargo.lock",
+      "role": "embedded-graphics git pin a293ee3...",
+      "license": "CERN-OHL-S-2.0 / lock metadata",
+      "sha256": "0e42cebdfa66d53d58a9b2477beb9bb60ac6f67145b5a90dc5b017ddab66c96b",
+      "bytes": 29222,
+      "gitBlob": "1008d2630f4a67dae96f3933e288d1d7e9cbe4c4",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/top/xbeam/fw/Cargo.lock",
+      "role": "embedded-graphics git pin a293ee3...",
+      "license": "lock metadata",
+      "sha256": "f268a5a98478733f070758ae2705cafb19000539c7159544e8912947e0fca42b",
+      "bytes": 18143,
+      "gitBlob": "1ff59243ae386c5bcc5e0e8601b8be2eeb857417",
+      "notice": ""
+    },
+    {
+      "path": "gateware/src/top/bootloader/fw/Cargo.lock",
+      "role": "embedded-graphics git pin a293ee3...",
+      "license": "lock metadata",
+      "sha256": "8d8eb2b8d37cb8019f33960dfe94bf9db03da18a26ccec9b82f759ed5833a408",
+      "bytes": 17705,
+      "gitBlob": "f45730f9f17ddd08996bd522ac62a000a363a055",
+      "notice": ""
+    },
+    {
+      "path": "gateware/docs/_static/bootloader_screen.png",
+      "role": "Upstream docs capture used only as visual reference",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "b52326151f4c3b5bf414234c3ec193703b0b00e753627387cf27d2d9105e722d",
+      "bytes": 24458,
+      "gitBlob": "4369faabd46740a3418b3ce0267cbad93f95282d",
+      "notice": ""
+    },
+    {
+      "path": "gateware/docs/bootloader.rst",
+      "role": "Bootloader documentation context",
+      "license": "CERN-OHL-S-2.0",
+      "sha256": "4a525b76c3ea8cfb136a52aabd59a5a3921d8fd0f03db3126df3787cda722667",
+      "bytes": 10563,
+      "gitBlob": "d49cdbea5cb92d94922011460b956bf8289027ef",
+      "notice": ""
+    }
+  ],
+  "fonts": {
+    "repository": "https://github.com/vk2seb/embedded-graphics",
+    "version": "0.8.1",
+    "commit": "a293ee309587bbb03152458da34075b96c8cdca9",
+    "pinEvidence": [
+      "gateware/src/rs/lib/Cargo.lock:253-255",
+      "gateware/src/top/xbeam/fw/Cargo.lock:134-136",
+      "gateware/src/top/bootloader/fw/Cargo.lock:128-130"
+    ],
+    "obtainedFrom": "pinned embedded-graphics git checkout (exact raw files, read-only copy)",
+    "files": [
+      {
+        "path": "fonts/raw/ascii/font_9x15.raw",
+        "sha256": "ebae68c5e467b6b05bdd36dbdc746ccf58fdd76cb1dff4cfc98c6e0ae20b02b1",
+        "bytes": 1620,
+        "localCopy": "assets/fonts/font_9x15.raw",
+        "note": "byte-identical to Tiliqua gateware/tests/data/font_9x15.raw"
+      },
+      {
+        "path": "fonts/raw/ascii/font_9x15_bold.raw",
+        "sha256": "6a576677ed2d7b598a835ce2acd4ff473e4a60402bcc1462d8ebd4babc39f2fb",
+        "bytes": 1620,
+        "localCopy": "assets/fonts/font_9x15_bold.raw"
+      },
+      {
+        "path": "fonts/raw/ascii/font_9x15.raw",
+        "sha256": "ebae68c5e467b6b05bdd36dbdc746ccf58fdd76cb1dff4cfc98c6e0ae20b02b1",
+        "note": "repo copy at gateware/tests/data/font_9x15.raw matches exactly"
+      }
+    ],
+    "metadata": "FONT_9X15 / FONT_9X15_BOLD: character_size (9,15), spacing 0, baseline 11, ASCII mapping 0x20..0x7f, 144x90 sheet",
+    "license": "MIT OR Apache-2.0 (embedded-graphics README, 2026-12-23 read)",
+    "licenseFiles": [
+      "provenance/LICENSE-embedded-graphics-MIT.txt",
+      "provenance/LICENSE-embedded-graphics-APACHE.txt"
+    ]
+  },
+  "derived": {
+    "logoCoords": 177,
+    "logoTraversalSegments": 176,
+    "linesPerLoop": 3,
+    "framebufferPixels": 921600,
+    "framebufferBytes": 921600,
+    "framebufferWords": 230400,
+    "persistFifoDepth": 16,
+    "pixelsPerChunk": 64,
+    "chunksPerPass": 14400,
+    "syncMHz": 60,
+    "fastMHz": 120,
+    "busDataBits": 32,
+    "audioFs": 192000,
+    "upsampleAt192k": 8,
+    "sampleRateAfterUpsample": 1536000,
+    "psqBaseFbits": 15,
+    "pixelsPerVolt": 4000,
+    "scale1VBits": 6,
+    "scale2VBits": 7,
+    "defaultPixelsPerDiv": 62,
+    "offsetPxPerUnit": 15,
+    "modeline": {
+      "hActive": 1280,
+      "vActive": 720,
+      "hTotal": 1650,
+      "vTotal": 750,
+      "pixelClockMHz": 74.25,
+      "refreshHz": 60
+    },
+    "logoCoordsSha256": "68688220d41b7cb86a508e4d8a7deeb6ba545511ddb11a1ede21d5bda8ed8641",
+    "paletteHashes": {
+      "exp": "73cbf2a6e61c7750a32aa21499c36becae5be293d946ededdb82d7411375a019",
+      "linear": "ee4d23fbcba761e37655d7e295cfb7ef997830371513cfb2c8cba027f627cd27",
+      "dim": "5bd7ad6ea51ae0ec97868b9bd936d785a737a680b151aeedbdf4edd929e365b3",
+      "gray": "082084f4799822a53f227a52f16cd83acd5c65c2ef6119731f1c2092e87df23b",
+      "invGray": "12cbd3dce307068cb931293d2cd8fe62a0ddc00085366d956b09c34361f349a2",
+      "inferno": "fb5f78dedce6f4ee3c30af3dcf40624d3c8e43dda5922c458c25e1c41b19b0f7",
+      "hueswap": "f0b24016f404f12310940e131c2c904393bcc23224d6d219b19af4cf78c80cd9"
+    },
+    "persistCount": 80
+  },
+  "referenceImages": [
+    {
+      "url": "https://github.com/apfaudio/tiliqua/blob/3f2f297ff1c17cf549b672fa0ec8c584cd1638c3/gateware/docs/_static/bootloader_screen.png",
+      "upstreamPath": "gateware/docs/_static/bootloader_screen.png",
+      "role": "external upstream visual reference; not redistributed"
+    }
+  ],
+  "exclusions": [
+    "No firmware built, flashed or connected.",
+    "No HDMI capture; all timing frequencies except source-constant display/audio/clock facts are calibration assumptions.",
+    "No hardware write, no USB/audio I/O, no remote acquisition."
+  ]
+}
